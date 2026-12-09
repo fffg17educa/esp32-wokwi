@@ -1,0 +1,16 @@
+# Carpetas de compilación y entornos
+build/
+.pio/
+.vscode/
+
+# Archivos temporales y binarios compilados
+*.bin
+*.elf
+*.hex
+*.map
+*.o
+*.d
+*.log
+*.tmp
+*~
+.DS_Store
