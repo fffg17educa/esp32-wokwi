@@ -1,28 +1,15 @@
-# Montaje base Wokwi ESP32-S3 - 2.º GM Instalaciones domóticas
+# Colección de montajes Wokwi - 2.º GM Instalaciones domóticas
 
-Proyecto base para simular un sistema domótico básico en **Wokwi** con placa **ESP32-S3-DevKitC-1** (`board-esp32-s3-devkitc-1`).
+Repositorio organizado por prácticas para simular circuitos y firmware en **Wokwi** (VS Code o Wokwi Web).
 
-## Conexiones (Pines GPIO)
+## Índice de montajes
 
-| Periférico | Componente Wokwi | Pin ESP32-S3 | Función |
+| Práctica | Placa | Pines utilizados | Resumen de funcionamiento |
 | :--- | :--- | :--- | :--- |
-| Sensor de movimiento PIR | `wokwi-pir-motion-sensor` (`pir1`) | **GPIO 4** | Entrada digital (`INPUT`) |
-| Contacto / Boya (pulsador) | `wokwi-pushbutton` (`btn1`) | **GPIO 5** | Entrada con resistencia interna (`INPUT_PULLUP`) |
-| Módulo de relé | `wokwi-relay-module` (`relay1`) | **GPIO 15** | Salida digital (`OUTPUT`) |
-| Microservomotor | `wokwi-servo` (`servo1`) | **GPIO 17** | Salida PWM nativa LEDC (50 Hz, 14 bits) |
+| [01-domotica-pir-boya-rele-servo](./01-domotica-pir-boya-rele-servo/) | `board-esp32-s3-devkitc-1` | PIR: `GPIO 4` · Boya (`INPUT_PULLUP`): `GPIO 5` · Relé: `GPIO 15` · Servo (LEDC): `GPIO 17` | Activa el relé 8 s al detectar movimiento (`millis()`), mueve el servo a 180°/0° según el contacto/boya (antirrebote 50 ms) y reporta estados por serie a `115200` baudios. |
 
-## Funcionamiento
+## Estructura del repositorio
 
-- **PIR + Relé**: al detectar movimiento en `GPIO 4`, activa el relé (`GPIO 15`) durante **8 segundos** mediante `millis()` (sin bloqueos).
-- **Contacto / Boya + Servomotor**:
-  - Circuito **abierto** (`HIGH` por pull-up) → servomotor a **180°**.
-  - Circuito **cerrado** (`LOW` a GND) → servomotor a **0°** (con antirrebote de `50 ms`).
-- **Monitor serie**: envía mensajes de estado a **`115200` baudios** en cada cambio de entrada o salida.
-
-## Compilación y simulación en Wokwi
-
-1. Compilar el firmware para ESP32-S3 con `arduino-cli`:
-   ```bash
-   arduino-cli compile --fqbn esp32:esp32:esp32s3 --output-dir build sketch
-   ```
-2. Iniciar la simulación en VS Code con la extensión **Wokwi Simulator** (`wokwi.toml` apunta a `build/sketch.ino.bin` y `build/sketch.ino.elf`).
+- Cada montaje se guarda en su propia carpeta numerada (por ejemplo, `01-domotica-pir-boya-rele-servo/`).
+- Cuando un montaje disponga de varias implementaciones de lenguaje, se separan en subcarpetas (por ejemplo, `arduino/` y `micropython/`) dentro de su carpeta.
+- Para compilar y simular una práctica con `arduino-cli` y la extensión de Wokwi en VS Code, entra en su carpeta y ejecuta el comando indicado en su `README.md`.

@@ -1,9 +1,12 @@
 # Carpetas de compilación y entornos
 build/
+**/build/
 .pio/
+**/.pio/
 .vscode/
+.arduino15/
 
-# Archivos temporales y binarios compilados
+# Archivos temporales, cachés y restos de zips
 *.bin
 *.elf
 *.hex
@@ -12,5 +15,8 @@ build/
 *.d
 *.log
 *.tmp
+*.zip
 *~
+__pycache__/
 .DS_Store
+Thumbs.db
