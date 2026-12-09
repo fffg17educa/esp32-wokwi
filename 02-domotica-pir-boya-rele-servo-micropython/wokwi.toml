@@ -1,0 +1,7 @@
+[wokwi]
+version = 1
+# En VS Code, Wokwi requiere el binario del intérprete MicroPython para ESP32-S3
+# (descargable desde micropython.org/download/ESP32_GENERIC_S3/) y subir main.py con mpremote:
+#   mpremote connect port:rfc2217://localhost:4000 run main.py
+firmware = "firmware.bin"
+rfc2217ServerPort = 4000

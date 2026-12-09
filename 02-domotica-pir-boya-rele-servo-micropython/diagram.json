@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "author": "2.º GM Instalaciones domóticas",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "id": "esp",
+      "type": "board-esp32-s3-devkitc-1",
+      "top": -0.18,
+      "left": 4.57,
+      "attrs": { "env": "micropython-20260406-v1.28.0", "flashSize": "8" }
+    },
+    { "type": "wokwi-breadboard-mini", "id": "bb1", "top": -241.4, "left": 55.2, "attrs": {} },
+    { "type": "wokwi-pir-motion-sensor", "id": "pir1", "top": -226.4, "left": -170.58, "attrs": {} },
+    { "type": "wokwi-pushbutton", "id": "btn1", "top": 169.4, "left": -240, "attrs": { "color": "green", "xray": "1", "label": "Contacto / Boya" } },
+    { "type": "wokwi-relay-module", "id": "relay1", "top": -76.6, "left": 355.2, "attrs": {} },
+    { "type": "wokwi-servo", "id": "servo1", "top": 132.4, "left": 268.8, "attrs": {} }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "btn1:2.l", "esp:GND.1", "black", [ "h-19.2", "v29" ] ],
+    [ "btn1:1.l", "esp:5", "blue", [ "h-19.2", "v-115.2" ] ],
+    [ "relay1:IN", "esp:15", "violet", [ "h-412.8", "v134.2" ] ],
+    [ "relay1:GND", "esp:GND.2", "black", [ "h-144", "v76.4" ] ],
+    [ "pir1:VCC", "esp:3V3.2", "red", [ "v0" ] ],
+    [ "pir1:GND", "esp:GND.1", "black", [ "h-0.26", "v364.8" ] ],
+    [ "relay1:VCC", "esp:5V", "red", [ "h-393.6", "v278.4" ] ],
+    [ "pir1:OUT", "esp:4", "orange", [ "v0" ] ],
+    [ "servo1:GND", "esp:GND.3", "black", [ "h-86.4", "v38.4" ] ],
+    [ "servo1:V+", "esp:5V", "red", [ "h-278.4", "v28.9" ] ],
+    [ "esp:17", "servo1:PWM", "gold", [ "h-28.85", "v86.2" ] ]
+  ],
+  "dependencies": {}
+}
