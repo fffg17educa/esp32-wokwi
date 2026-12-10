@@ -19,7 +19,7 @@ Práctica base de **2.º GM de Instalaciones domóticas** sobre placa **ESP32-S3
 
 ## Compilación y simulación
 
-Desde esta carpeta (`01-domotica-pir-boya-rele-servo/`):
+Desde esta carpeta (`01-domotica-pir-boya-rele-servo-c++/`):
 
 ```bash
 arduino-cli compile --fqbn esp32:esp32:esp32s3 --output-dir build sketch
