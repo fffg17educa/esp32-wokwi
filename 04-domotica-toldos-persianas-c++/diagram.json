@@ -1,0 +1,131 @@
+{
+  "version": 1,
+  "author": "2.º GM Instalaciones domóticas",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "id": "esp",
+      "type": "board-esp32-s3-devkitc-1",
+      "top": -0.18,
+      "left": 4.57,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-photoresistor-sensor",
+      "id": "ldrLuz",
+      "top": -210.0,
+      "left": -278.4,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "potLluvia",
+      "top": -58.9,
+      "left": -278.6,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btnSubir",
+      "top": 92.6,
+      "left": -240,
+      "attrs": { "color": "green", "xray": "1", "label": "Manual Subir" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btnBajar",
+      "top": 179.0,
+      "left": -240,
+      "attrs": { "color": "red", "xray": "1", "label": "Manual Bajar" }
+    },
+    {
+      "type": "wokwi-relay-module",
+      "id": "relaySubir",
+      "top": -172.6,
+      "left": 355.2,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rSubir",
+      "top": -158.4,
+      "left": 499.2,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledSubir",
+      "top": -205.2,
+      "left": 570.2,
+      "attrs": { "color": "green", "label": "Subir" }
+    },
+    {
+      "type": "wokwi-relay-module",
+      "id": "relayBajar",
+      "top": -57.4,
+      "left": 355.2,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rBajar",
+      "top": -43.2,
+      "left": 499.2,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledBajar",
+      "top": -90.0,
+      "left": 570.2,
+      "attrs": { "color": "red", "label": "Bajar" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "fcArriba",
+      "top": 92.6,
+      "left": 355.2,
+      "attrs": { "color": "yellow", "xray": "1", "label": "Fin carrera ARRIBA" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "fcAbajo",
+      "top": 179.0,
+      "left": 355.2,
+      "attrs": { "color": "blue", "xray": "1", "label": "Fin carrera ABAJO" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "ldrLuz:VCC", "esp:3V3.1", "red", [ "h48", "v220.8" ] ],
+    [ "ldrLuz:AO", "esp:4", "orange", [ "h38.4", "v220.8" ] ],
+    [ "ldrLuz:GND", "esp:GND.1", "black", [ "h28.8", "v403.2" ] ],
+    [ "potLluvia:VCC", "esp:3V3.2", "red", [ "v19.2", "h57.6", "v-9.6" ] ],
+    [ "potLluvia:SIG", "esp:5", "blue", [ "v28.8", "h67.2", "v9.6" ] ],
+    [ "potLluvia:GND", "esp:GND.1", "black", [ "v192" ] ],
+    [ "btnSubir:1.l", "esp:6", "green", [ "h-19.2", "v-28.8" ] ],
+    [ "btnSubir:2.l", "esp:GND.1", "black", [ "h-28.8", "v105.6" ] ],
+    [ "btnBajar:1.l", "esp:7", "red", [ "h-38.4", "v-105.6" ] ],
+    [ "btnBajar:2.l", "esp:GND.1", "black", [ "h-19.2", "v19.2" ] ],
+    [ "relaySubir:VCC", "esp:5V", "red", [ "h-422.4", "v374.4" ] ],
+    [ "relaySubir:IN", "esp:15", "green", [ "h-432", "v230.4" ] ],
+    [ "relaySubir:GND", "esp:GND.2", "black", [ "h-153.6", "v172.8" ] ],
+    [ "relaySubir:VCC", "relaySubir:COM", "red", [ "h-9.6", "v-28.8", "h134.4", "v38.4" ] ],
+    [ "relaySubir:NO", "rSubir:1", "green", [ "h19.2" ] ],
+    [ "rSubir:2", "ledSubir:A", "green", [ "h9.6" ] ],
+    [ "ledSubir:C", "relaySubir:GND", "black", [ "v67.2", "h-220.8", "v-57.6" ] ],
+    [ "relayBajar:VCC", "esp:5V", "red", [ "h-393.6", "v259.2" ] ],
+    [ "relayBajar:IN", "esp:16", "purple", [ "h-403.2", "v124.8" ] ],
+    [ "relayBajar:GND", "esp:GND.2", "black", [ "h-134.4", "v57.6" ] ],
+    [ "relayBajar:VCC", "relayBajar:COM", "red", [ "h-9.6", "v-28.8", "h134.4", "v38.4" ] ],
+    [ "relayBajar:NO", "rBajar:1", "purple", [ "h19.2" ] ],
+    [ "rBajar:2", "ledBajar:A", "purple", [ "h9.6" ] ],
+    [ "ledBajar:C", "relayBajar:GND", "black", [ "v67.2", "h-220.8", "v-57.6" ] ],
+    [ "esp:17", "fcArriba:1.l", "gold", [ "h-28.8", "v134.4", "h259.2", "v-144" ] ],
+    [ "fcArriba:2.l", "esp:GND.3", "black", [ "h-19.2", "v96" ] ],
+    [ "esp:18", "fcAbajo:1.l", "cyan", [ "h-38.4", "v134.4", "h278.4", "v-67.2" ] ],
+    [ "fcAbajo:2.l", "esp:GND.4", "black", [ "h-28.8", "v28.8" ] ]
+  ],
+  "dependencies": {}
+}

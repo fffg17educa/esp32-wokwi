@@ -1,0 +1,114 @@
+{
+  "version": 1,
+  "author": "2.º GM Instalaciones domóticas",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "id": "esp",
+      "type": "board-esp32-s3-devkitc-1",
+      "top": -0.18,
+      "left": 4.57,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-pir-motion-sensor",
+      "id": "pirHuerto",
+      "top": -226.4,
+      "left": -170.58,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "potHumedad",
+      "top": -10.9,
+      "left": -278.6,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btnBoya",
+      "top": 169.4,
+      "left": -240,
+      "attrs": { "color": "green", "xray": "1", "label": "Nivel depósito / Boya" }
+    },
+    {
+      "type": "wokwi-relay-module",
+      "id": "relayBomba",
+      "top": -172.6,
+      "left": 355.2,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rBomba",
+      "top": -158.4,
+      "left": 499.2,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledBomba",
+      "top": -205.2,
+      "left": 570.2,
+      "attrs": { "color": "blue", "label": "Bomba" }
+    },
+    {
+      "type": "wokwi-relay-module",
+      "id": "relayLuz",
+      "top": -57.4,
+      "left": 355.2,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rLuz",
+      "top": -43.2,
+      "left": 499.2,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledLuz",
+      "top": -90.0,
+      "left": 570.2,
+      "attrs": { "color": "yellow", "label": "Iluminación" }
+    },
+    {
+      "type": "wokwi-servo",
+      "id": "servoValvula",
+      "top": 132.4,
+      "left": 268.8,
+      "attrs": {}
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "pirHuerto:VCC", "esp:3V3.2", "red", [ "v182.4" ] ],
+    [ "pirHuerto:OUT", "esp:6", "orange", [ "v220.8" ] ],
+    [ "pirHuerto:GND", "esp:GND.1", "black", [ "v364.8" ] ],
+    [ "potHumedad:VCC", "esp:3V3.1", "red", [ "v28.8", "h38.4", "v-76.8" ] ],
+    [ "potHumedad:SIG", "esp:4", "purple", [ "v19.2", "h57.6", "v-38.4" ] ],
+    [ "potHumedad:GND", "esp:GND.1", "black", [ "v144" ] ],
+    [ "btnBoya:1.l", "esp:5", "blue", [ "h-19.2", "v-115.2" ] ],
+    [ "btnBoya:2.l", "esp:GND.1", "black", [ "h-19.2", "v29" ] ],
+    [ "relayBomba:VCC", "esp:5V", "red", [ "h-422.4", "v374.4" ] ],
+    [ "relayBomba:IN", "esp:15", "violet", [ "h-432", "v230.4" ] ],
+    [ "relayBomba:GND", "esp:GND.2", "black", [ "h-153.6", "v172.8" ] ],
+    [ "relayBomba:VCC", "relayBomba:COM", "red", [ "h-9.6", "v-28.8", "h134.4", "v38.4" ] ],
+    [ "relayBomba:NO", "rBomba:1", "blue", [ "h19.2" ] ],
+    [ "rBomba:2", "ledBomba:A", "blue", [ "h9.6" ] ],
+    [ "ledBomba:C", "relayBomba:GND", "black", [ "v67.2", "h-220.8", "v-57.6" ] ],
+    [ "relayLuz:VCC", "esp:5V", "red", [ "h-393.6", "v259.2" ] ],
+    [ "relayLuz:IN", "esp:16", "cyan", [ "h-403.2", "v124.8" ] ],
+    [ "relayLuz:GND", "esp:GND.2", "black", [ "h-134.4", "v57.6" ] ],
+    [ "relayLuz:VCC", "relayLuz:COM", "red", [ "h-9.6", "v-28.8", "h134.4", "v38.4" ] ],
+    [ "relayLuz:NO", "rLuz:1", "yellow", [ "h19.2" ] ],
+    [ "rLuz:2", "ledLuz:A", "yellow", [ "h9.6" ] ],
+    [ "ledLuz:C", "relayLuz:GND", "black", [ "v67.2", "h-220.8", "v-57.6" ] ],
+    [ "servoValvula:GND", "esp:GND.3", "black", [ "h-86.4", "v38.4" ] ],
+    [ "servoValvula:V+", "esp:5V", "red", [ "h-278.4", "v28.9" ] ],
+    [ "esp:17", "servoValvula:PWM", "gold", [ "h-28.85", "v86.2" ] ]
+  ],
+  "dependencies": {}
+}
