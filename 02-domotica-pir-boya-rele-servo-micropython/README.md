@@ -31,3 +31,11 @@ Implementación en **MicroPython** para **ESP32-S3-DevKitC-1** (`board-esp32-s3-
 
 ### Wokwi Web
 Importa `diagram.json` y `main.py` en un proyecto MicroPython para `board-esp32-s3-devkitc-1`.
+
+## Licencia
+
+Publicado por fffg17educa bajo licencia Creative Commons Atribución-NoComercial-CompartirIgual 4.0 Internacional (CC BY-NC-SA 4.0).
+- Reconocimiento (BY): debes citar adecuadamente la autoría (fffg17educa), enlazar a la licencia e indicar si se han realizado modificaciones.
+- No comercial (NC): no se permite el uso de este material ni de sus derivados con fines comerciales.
+- Compartir igual (SA): si remezclas, adaptas o construyes sobre este material, debes distribuir tu contribución bajo la misma licencia CC BY-NC-SA 4.0.
+Consulta el texto legal completo en: https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es
